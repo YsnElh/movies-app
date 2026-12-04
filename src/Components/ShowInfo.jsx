@@ -446,7 +446,11 @@ export const ShowInfo = (props) => {
                       }
                       alt={e.name + " picture"}
                     />
-                    <p>{e.name}</p>
+                    <p>
+                      <NavLink to={`/movies-app/person/${e.id}`}>
+                        {e.name}
+                      </NavLink>
+                    </p>
                   </div>
                 ))
               ) : (

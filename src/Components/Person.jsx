@@ -80,11 +80,11 @@ export const Person = () => {
     if (knownForEl) knownForObserver.observe(knownForEl);
 
     return () => {
-      if (pageRef.current) pageObserver.unobserve(pageRef.current);
-      if (imageRef.current) imageObserver.unobserve(imageRef.current);
-      if (infoRef.current) infoObserver.unobserve(infoRef.current);
-      if (biographyRef.current) biographyObserver.unobserve(biographyRef.current);
-      if (knownForRef.current) knownForObserver.unobserve(knownForRef.current);
+      pageObserver.disconnect();
+      imageObserver.disconnect();
+      infoObserver.disconnect();
+      biographyObserver.disconnect();
+      knownForObserver.disconnect();
     };
   }, [person]); 
   

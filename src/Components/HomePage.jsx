@@ -8,11 +8,13 @@ import { TopRated } from "./TopRated";
 import { NavLink } from "react-router-dom";
 import { LoadingOverlay } from "./LoadingOverlay";
 import { Slider } from "./Slider";
+import { fetchPersons } from "../features/persons/personsSlice";
 
 export const HomePage = () => {
   const dispatch = useDispatch();
   const moviesPopular = useSelector((state) => state.moviesPopular);
   const seriesPopular = useSelector((state) => state.series);
+  const { persons: trendingPersons } = useSelector((state) => state.persons);
   let favouriteShows = useSelector(
     (state) => state.favouritesShow
   ).favouritesShow;
@@ -69,6 +71,10 @@ export const HomePage = () => {
     dispatch(fetchTopRatedMovies());
   }, [dispatch]);
   const topRatedMoviesS = useSelector((state) => state.topRatedMovies);
+
+  useEffect(() => {
+    dispatch(fetchPersons({ type: "day" }));
+  }, [dispatch]);
 
   const checkIsFavs = useCallback(
     (shows, type) => {
@@ -171,6 +177,8 @@ export const HomePage = () => {
         <Slider movies={movies} series={series} />
       ) : null}
 
+      <div className="homepage-content-with-trending">
+      <div className="homepage-rated-sections">
       <div className="top-rated-pad">
         <div className="top-rated-movies-tite">
           <div className="display-6">Top Rated Movies</div>
@@ -183,26 +191,28 @@ export const HomePage = () => {
           </NavLink>
         </div>
 
-        <div
-          ref={containerRef}
-          className="top-rated-movies-container"
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-        >
-          {topRatedMovies?.map((m) => (
-            <TopRated
-              key={m.id}
-              id={m.id}
-              poster_path={m.poster_path}
-              title={m.title}
-              ischecked={m.ischecked}
-              year={m.release_date.slice(0, 4)}
-              loading={topRatedM_Loading}
-              error={topRatedM_Error}
-            />
-          ))}
+        <div className="homepage-rated-row">
+          <div
+            ref={containerRef}
+            className="top-rated-movies-container"
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+          >
+            {topRatedMovies?.map((m) => (
+              <TopRated
+                key={m.id}
+                id={m.id}
+                poster_path={m.poster_path}
+                title={m.title}
+                ischecked={m.ischecked}
+                year={m.release_date.slice(0, 4)}
+                loading={topRatedM_Loading}
+                error={topRatedM_Error}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
@@ -219,28 +229,59 @@ export const HomePage = () => {
           </NavLink>
         </div>
 
-        <div
-          ref={containerRefS}
-          className="top-rated-movies-container"
-          onMouseDown={handleMouseDownS}
-          onMouseMove={handleMouseMoveS}
-          onMouseUp={handleMouseUpS}
-          onMouseLeave={handleMouseUpS}
-        >
-          {topRatedSeries?.map((m) => (
-            <TopRated
-              key={m.id}
-              id={m.id}
-              poster_path={m.poster_path}
-              name={m.name}
-              year={m.first_air_date.slice(0, 4)}
-              ischecked={m.ischecked}
-              loading={topRatedS_Loading}
-              error={topRatedS_Error}
-            />
-          ))}
+        <div className="homepage-rated-row">
+          <div
+            ref={containerRefS}
+            className="top-rated-movies-container"
+            onMouseDown={handleMouseDownS}
+            onMouseMove={handleMouseMoveS}
+            onMouseUp={handleMouseUpS}
+            onMouseLeave={handleMouseUpS}
+          >
+            {topRatedSeries?.map((m) => (
+              <TopRated
+                key={m.id}
+                id={m.id}
+                poster_path={m.poster_path}
+                name={m.name}
+                year={m.first_air_date.slice(0, 4)}
+                ischecked={m.ischecked}
+                loading={topRatedS_Loading}
+                error={topRatedS_Error}
+              />
+            ))}
+          </div>
         </div>
+      </div>
+      </div>
+      <TrendingPersons people={trendingPersons} />
       </div>
     </div>
   );
 };
+
+const TrendingPersons = ({ people }) => (
+  <aside className="trending-persons-panel">
+    <h3>Trending Persons</h3>
+    <div className="trending-persons-grid">
+      {people.slice(0, 20).map((person) => (
+        <NavLink
+          key={person.id}
+          to={`/movies-app/person/${person.id}`}
+          className="trending-person-card"
+          title={person.name}
+        >
+          <img
+            src={
+              person.profile_path
+                ? `https://image.tmdb.org/t/p/original${person.profile_path}`
+                : "/movies-app/cast-img-not-found.jpg"
+            }
+            alt={`${person.name} portrait`}
+          />
+          <span>{person.name}</span>
+        </NavLink>
+      ))}
+    </div>
+  </aside>
+);
