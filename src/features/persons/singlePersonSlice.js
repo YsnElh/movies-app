@@ -3,6 +3,7 @@ import axios from "axios";
 
 const initialState = {
   loading: false,
+  creditsLoading: false,
   person: {},
   combinedCredits: [],
   error: false,
@@ -51,17 +52,15 @@ const personSlice = createSlice({
     });
     //Combined Credits
     builder.addCase(fetchPersonCombinedCredits.pending, (state) => {
-      state.loading = true;
+      state.creditsLoading = true;
     });
     builder.addCase(fetchPersonCombinedCredits.fulfilled, (state, action) => {
-      state.loading = false;
+      state.creditsLoading = false;
       state.combinedCredits = action.payload;
-      state.error = false;
     });
     builder.addCase(fetchPersonCombinedCredits.rejected, (state, action) => {
-      state.loading = false;
-      state.combinedCredits = [];
-      state.error = action.error.message;
+      state.creditsLoading = false;
+      state.combinedCredits = { cast: [] };
     });
   },
 });

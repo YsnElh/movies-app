@@ -90,7 +90,7 @@ export const Person = () => {
   
   const top10Credits = combinedCredits.cast
     ? combinedCredits.cast
-        .filter((cast) => cast.vote_count > 200)
+        .filter((cast) => cast.vote_count > 0 && (cast.title || cast.name))
         .sort((a, b) => {
           if (a.vote_average !== b.vote_average) {
             return b.vote_average - a.vote_average;
@@ -190,10 +190,11 @@ export const Person = () => {
           </div>
 
           {/* Known For / Stats Section */}
-          {top10Credits.length > 0 && (
+          {!loading && (
             <section ref={knownForRef} className={`person-known-for-section ${knownForInView ? 'known-for-in-view' : ''}`}>
               <h3 className="section-title">Known For</h3>
-              <div className="person-known-for-grid">
+              {top10Credits.length > 0 ? (
+                <div className="person-known-for-grid">
                 {top10Credits.map((show, index) => (
                   <NavLink to={
                       "/movies-app/" +
@@ -235,7 +236,10 @@ export const Person = () => {
                     </div>
                   </NavLink>
                 ))}
-              </div>
+                </div>
+              ) : (
+                <p>No credited movies or shows are available.</p>
+              )}
             </section>
           )}
         </main>
