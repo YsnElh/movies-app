@@ -149,7 +149,7 @@ export const Person = () => {
                   src={
                     person.profile_path
                       ? imgSrcTMDB + person.profile_path
-                      : "/movies-app/cast-img-not-found.jpg"
+                      : "/cast-img-not-found.jpg"
                   }
                   className="person-profile-image"
                   alt={person.name + " photo"}
@@ -197,7 +197,7 @@ export const Person = () => {
                 <div className="person-known-for-grid">
                 {top10Credits.map((show, index) => (
                   <NavLink to={
-                      "/movies-app/" +
+                      "/" +
                       (show.media_type === "movie"
                         ? "movies/"
                         : "series/") +
@@ -212,7 +212,7 @@ export const Person = () => {
                         src={
                           show.poster_path
                             ? `https://image.tmdb.org/t/p/original/${show.poster_path}`
-                            : "/movies-app/poster-not-found.jpg"
+                            : "/poster-not-found.jpg"
                         }
                         className="known-for-poster"
                         alt={

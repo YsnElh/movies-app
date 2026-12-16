@@ -248,7 +248,7 @@ export const MoviesPopular = () => {
                   src={
                     elem.poster_path
                       ? `https://image.tmdb.org/t/p/original${elem.poster_path}`
-                      : "/movies-app/poster-not-found.jpg"
+                      : "/poster-not-found.jpg"
                   }
                   alt={elem.title + " movie poster"}
                 />
@@ -263,7 +263,7 @@ export const MoviesPopular = () => {
                     <StarRating rating={elem.vote_average?.toFixed(1)} />
                   </div>
                   <NavLink
-                    to={`/movies-app/movies/${elem.id}`}
+                    to={`/movies/${elem.id}`}
                     className="btn-card"
                   >
                     More details

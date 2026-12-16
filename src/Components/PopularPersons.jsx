@@ -75,7 +75,7 @@ export const PopularPersons = () => {
                   src={
                     person.profile_path
                       ? imgSrcTMDB + person.profile_path
-                      : "/movies-app/cast-img-not-found.jpg"
+                      : "/cast-img-not-found.jpg"
                   }
                   className="card-img-top"
                   alt={person.name + " photo"}
@@ -86,7 +86,7 @@ export const PopularPersons = () => {
                     {person.known_for_department} Department
                   </p>
                   <NavLink
-                    to={"/movies-app/person/" + person.id}
+                    to={"/person/" + person.id}
                     className="fs-5 link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
                   >
                     <i className="fas fa-eye"></i>

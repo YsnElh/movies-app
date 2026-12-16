@@ -231,12 +231,12 @@ export const ShowInfo = (props) => {
           <div className="casts-cards">
             {movieCasts?.map((cast) => (
               <div key={cast.id} className="casts-card-one">
-                <NavLink to={"/movies-app/person/" + cast.id}>
+                <NavLink to={"/person/" + cast.id}>
                   <img
                     src={
                       cast.profile_path
                         ? `https://image.tmdb.org/t/p/original/${cast.profile_path}`
-                        : "/movies-app/cast-img-not-found.jpg"
+                        : "/cast-img-not-found.jpg"
                     }
                     alt={cast.original_name + " picture"}
                   />
@@ -290,8 +290,8 @@ export const ShowInfo = (props) => {
                   key={show.id}
                   to={
                     show.title === undefined
-                      ? `/movies-app/series/${show.id}`
-                      : `/movies-app/movies/${show.id}`
+                      ? `/series/${show.id}`
+                      : `/movies/${show.id}`
                   }
                 >
                   <div className="recommendations-card-one">
@@ -299,7 +299,7 @@ export const ShowInfo = (props) => {
                       src={
                         show.poster_path
                           ? `https://image.tmdb.org/t/p/original/${show.poster_path}`
-                          : "/movies-app/poster-not-found.jpg"
+                          : "/poster-not-found.jpg"
                       }
                       alt={(show.title ? show.title : show.name) + " poster"}
                     />
@@ -442,12 +442,12 @@ export const ShowInfo = (props) => {
                       src={
                         e.profile_path
                           ? `https://image.tmdb.org/t/p/original/${e.profile_path}`
-                          : "/movies-app/cast-img-not-found.jpg"
+                          : "/cast-img-not-found.jpg"
                       }
                       alt={e.name + " picture"}
                     />
                     <p>
-                      <NavLink to={`/movies-app/person/${e.id}`}>
+                      <NavLink to={`/person/${e.id}`}>
                         {e.name}
                       </NavLink>
                     </p>
@@ -470,7 +470,7 @@ export const ShowInfo = (props) => {
                       src={
                         sais.poster_path
                           ? `https://image.tmdb.org/t/p/original/${sais.poster_path}`
-                          : "/movies-app/poster-not-found.jpg"
+                          : "/poster-not-found.jpg"
                       }
                       alt={"poster of: " + show?.name + "/" + sais.name}
                     />

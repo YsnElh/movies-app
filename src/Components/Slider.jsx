@@ -5,7 +5,7 @@ import { Tooltip } from "react-tooltip";
 export const Slider = (props) => {
   const [movies, setMovies] = useState([]);
   const imgSrcTMDB = "https://image.tmdb.org/t/p/original";
-  const backgroundImgNotfound = "/movies-app/bg-not-found.jpg";
+  const backgroundImgNotfound = "/bg-not-found.jpg";
 
   useEffect(() => {
     const combined = [...props.movies, ...props.series];
@@ -117,7 +117,7 @@ export const Slider = (props) => {
               {renderText(movies[currentSlide].overview)}
             </p>
             <NavLink
-              to={`/movies-app/${
+              to={`/${
                 movies[currentSlide].title ? "movies" : "series"
               }/${movies[currentSlide].id}`}
               className="btn-homepage"

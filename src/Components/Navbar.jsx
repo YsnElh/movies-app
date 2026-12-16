@@ -42,11 +42,11 @@ function Navbar() {
     <header id="up-m">
       <nav ref={navbarRef}>
         <NavLink
-          to="/movies-app/"
+          to="/"
           style={{ color: "#fff", textDecoration: "none", fontSize: "1.3rem" }}
         >
           <img
-            src="/movies-app/logo.png"
+            src="/logo.png"
             style={{ width: "30px" }}
             alt="movies app logo"
           />
@@ -65,7 +65,7 @@ function Navbar() {
               <NavLink
                 activeclassname="active"
                 style={{ fontSize: "1.3rem" }}
-                to="/movies-app/movies"
+                to="/movies"
               >
                 Movies
               </NavLink>
@@ -78,7 +78,7 @@ function Navbar() {
               <NavLink
                 activeclassname="active"
                 style={{ fontSize: "1.3rem" }}
-                to="movies-app/series"
+                to="/series"
               >
                 Series
               </NavLink>
@@ -91,7 +91,7 @@ function Navbar() {
               <NavLink
                 activeclassname="active"
                 style={{ fontSize: "1.3rem" }}
-                to="movies-app/persons"
+                to="/persons"
               >
                 Persons
               </NavLink>
@@ -104,7 +104,7 @@ function Navbar() {
               <NavLink
                 activeclassname="active"
                 style={{ fontSize: "1.3rem" }}
-                to="movies-app/favourite-shows"
+                to="/favourite-shows"
               >
                 Favourites Shows{" "}
               </NavLink>

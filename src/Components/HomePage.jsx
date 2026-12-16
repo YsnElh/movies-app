@@ -184,7 +184,7 @@ export const HomePage = () => {
           <div className="display-6">Top Rated Movies</div>
           <NavLink
             className="link-top-rated-more"
-            to={`/movies-app/movies`}
+            to={`/movies`}
             style={{ color: "white", textDecoration: "none" }}
           >
             Explore more Movies <i className="fas fa-caret-right"></i>
@@ -222,7 +222,7 @@ export const HomePage = () => {
           <div className="display-6">Top Rated Series</div>
           <NavLink
             className="link-top-rated-more"
-            to={`/movies-app/series`}
+            to={`/series`}
             style={{ color: "white", textDecoration: "none" }}
           >
             Explore more Series <i className="fas fa-caret-right"></i>
@@ -267,7 +267,7 @@ const TrendingPersons = ({ people }) => (
       {people.slice(0, 20).map((person) => (
         <NavLink
           key={person.id}
-          to={`/movies-app/person/${person.id}`}
+          to={`/person/${person.id}`}
           className="trending-person-card"
           title={person.name}
         >
@@ -275,7 +275,7 @@ const TrendingPersons = ({ people }) => (
             src={
               person.profile_path
                 ? `https://image.tmdb.org/t/p/original${person.profile_path}`
-                : "/movies-app/cast-img-not-found.jpg"
+                : "/cast-img-not-found.jpg"
             }
             alt={`${person.name} portrait`}
           />

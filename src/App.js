@@ -17,20 +17,20 @@ function App() {
   return (
     <>
       <Navbar />
-      <Routes basename="/movies-app/">
-        <Route path="movies-app" element={<HomePage />} />
-        <Route path="movies-app/movies-react-app" element={<HomePage />} />
-        <Route path="movies-app/movies" element={<MoviesPopular />} />
-        <Route path="movies-app/series" element={<Series />} />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/movies-react-app" element={<HomePage />} />
+        <Route path="/movies" element={<MoviesPopular />} />
+        <Route path="/series" element={<Series />} />
         <Route
-          path="movies-app/favourite-shows"
+          path="/favourite-shows"
           element={<FavouritesShows />}
         />
-        <Route path="movies-app/person" element={<PopularPersons />} />
-        <Route path="movies-app/movies/:id" element={<OneMovie />} />
-        <Route path="movies-app/series/:id" element={<OneSerie />} />
-        <Route path="movies-app/persons" element={<PopularPersons />} />
-        <Route path="movies-app/person/:id" element={<Person />} />
+        <Route path="/person" element={<PopularPersons />} />
+        <Route path="/movies/:id" element={<OneMovie />} />
+        <Route path="/series/:id" element={<OneSerie />} />
+        <Route path="/persons" element={<PopularPersons />} />
+        <Route path="/person/:id" element={<Person />} />
       </Routes>
       <Footer />
     </>

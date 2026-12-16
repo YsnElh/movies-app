@@ -16,7 +16,7 @@ export const OneSerie = () => {
   const { id } = useParams();
   const [currentBackdropIndex, setCurrentBackdropIndex] = useState(0);
   const imgSrcTMDB = "https://image.tmdb.org/t/p/original";
-  const backgroundImgNotfound = "/movies-app/bg-not-found.jpg";
+  const backgroundImgNotfound = "/bg-not-found.jpg";
   const darkModeStatu = useSelector((state) => state.darkMode.darkMode);
   let tvCrew = useSelector((state) =>
     state.movieCrew.movieCrew.cast?.slice(0, 10)
@@ -138,7 +138,7 @@ export const OneSerie = () => {
                   src={
                     OneSerie.poster_path
                       ? `https://image.tmdb.org/t/p/original${OneSerie.poster_path}`
-                      : "/movies-app/poster-not-found.jpg"
+                      : "/poster-not-found.jpg"
                   }
                   alt={OneSerie.name + " serie poster"}
                 />
@@ -188,7 +188,7 @@ export const OneSerie = () => {
                     target="blank"
                   >
                     <img
-                      src="/movies-app/tmdb-logo.png"
+                      src="/tmdb-logo.png"
                       alt="tmdb logo"
                       style={{
                         width: "50px",

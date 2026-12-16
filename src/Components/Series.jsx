@@ -257,7 +257,7 @@ export const Series = () => {
                   src={
                     c.poster_path
                       ? `https://image.tmdb.org/t/p/original/${c.poster_path}`
-                      : "/movies-app/poster-not-found.jpg"
+                      : "/poster-not-found.jpg"
                   }
                   alt={c.name + " serie poster"}
                 />
@@ -272,7 +272,7 @@ export const Series = () => {
                     <StarRating rating={c.vote_average?.toFixed(1)} />
                   </div>
                   <NavLink
-                    to={`/movies-app/series/${c.id}`}
+                    to={`/series/${c.id}`}
                     className="btn-card mt-2"
                   >
                     More details

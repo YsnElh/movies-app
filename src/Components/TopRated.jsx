@@ -19,8 +19,8 @@ export const TopRated = (props) => {
         <NavLink
           to={
             props.title
-              ? `/movies-app/movies/${props.id}`
-              : `/movies-app/series/${props.id}`
+              ? `/movies/${props.id}`
+              : `/series/${props.id}`
           }
           title={props.title ? props.title : props.name}
         >

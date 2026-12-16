@@ -88,7 +88,7 @@ export const FavouritesShows = () => {
                 src={
                   elem.poster_path
                     ? `https://image.tmdb.org/t/p/original${elem.poster_path}`
-                    : "/movies-app/poster-not-found.jpg"
+                    : "/poster-not-found.jpg"
                 }
                 alt={elem.title + " poster"}
               />
@@ -107,8 +107,8 @@ export const FavouritesShows = () => {
                 <NavLink
                   to={
                     elem.show_type === "serie"
-                      ? `/movies-app/series/${elem.id}`
-                      : `/movies-app/movies/${elem.id}`
+                      ? `/series/${elem.id}`
+                      : `/movies/${elem.id}`
                   }
                   className="btn-card mt-2"
                 >
