@@ -1,39 +1,11 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "create-react-app",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
   "rewrites": [
     {
-      "source": "/movies/:id",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/series/:id",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/person/:id",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/movies",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/series",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/person",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/persons",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/favourite-shows",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/movies-react-app",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
